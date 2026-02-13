@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9ecb, #ff4d88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    z-index: 2;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 20px;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+    animation-delay: 1s;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: white;
+    color: #ff4d88;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ff1a66;
+    color: white;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.heart {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey Beautiful ❤️</h1>
+    <p>
+        Every day with you feels like my favorite love story.<br>
+        So I have one important question for you...
+    </p>
+
+    <h2>Would you be my Valentine? 💌</h2>
+
+    <button id="yes" onclick="celebrate()">Yes 💕</button>
+    <button id="no" onmouseover="runAway()" onclick="runAway()">No 🙈</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+
+function runAway() {
+    let button = document.getElementById("no");
+    button.style.position = "absolute";
+    button.style.top = Math.random() * window.innerHeight + "px";
+    button.style.left = Math.random() * window.innerWidth + "px";
+    button.style.opacity = Math.random();
+}
+
+function celebrate() {
+    document.getElementById("result").innerHTML =
+        "I knew it 😌❤️ You just made me the happiest guy alive. I love you more than words can say 💖";
+
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
